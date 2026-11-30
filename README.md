@@ -1,2 +1,2 @@
 # miniproject-webserver
-Automated deployment of Nginx, PostgreSQL and a web application on an UpCloud VPS using Ansible.
+Automated deployment of Apache + mod_wsgi, Python Flask and PostgreSQL on an UpCloud VPS using Ansible.
