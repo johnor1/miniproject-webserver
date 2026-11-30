@@ -1,0 +1,4 @@
+db_name: web_db
+db_user: webuser
+
+app_dir: /var/www/webapp
