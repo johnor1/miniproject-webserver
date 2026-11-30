@@ -2,7 +2,6 @@
   apt:
     name:
       - postgresql
-      - python3-psycopg2
     state: present
 
 - name: Start and enable postgresql
@@ -23,7 +22,11 @@
 
 - name: Create Postgresql user
   become_user: postgres
-  command: "createuser {{ db_user }}"
+  command: 
+    argv:
+      - psql
+      - -c
+      - "CREATE USER {{ db_user }} WITH PASSWORD '{{ db_user_password }}'"
   when: db_user_exists.stdout | trim != "1"
 
 - name: Check if database already exists
@@ -63,5 +66,35 @@
       - -d
       - "{{ db_name }}"
       - -c
-      - "CREATE TABLE visitor_counter(id SERIAL PRIMARY KEY, count BIGINT NOT NULL DEFAULT 0); INSERT INTO visitor_counter(count) VALUES(0) ON CONFLICT (id) DO NOTHING;"
+      - |
+        SET ROLE "{{ db_user }}";
+        CREATE TABLE visitor_counter(id SERIAL PRIMARY KEY, count BIGINT NOT NULL DEFAULT 0);
   when: table_exists.stdout | trim != "1"
+
+- name: Check if values exists in table
+  become_user: postgres
+  command:
+    argv:
+      - psql
+      - -d
+      - "{{ db_name }}"
+      - -tAc
+      - "SELECT COUNT(*) FROM visitor_counter;"
+  register: table_rows_count
+  when: table_exists.stdout | trim != "1"
+  changed_when: false
+
+- name: Insert default value into table
+  become_user: postgres
+  command:
+    argv:
+      - psql
+      - -d
+      - "{{ db_name }}"
+      - -c
+      - "INSERT INTO visitor_counter(count) VALUES(0) ON CONFLICT (id) DO NOTHING;"
+  register: result
+  when:
+    - table_rows_count.stdout is defined
+    - table_rows_count.stdout | int == 0
+  changed_when: "'INSERT 0 1' in result.stdout"
