@@ -1,0 +1,40 @@
+- apt:
+    name: ufw
+    state: present
+
+- name: Block incoming traffic by default
+  community.general.ufw:
+    direction: incoming
+    policy: deny
+  notify: restart firewall
+
+- name: Allow outgoing traffic by default
+  community.general.ufw:
+    direction: outgoing
+    policy: allow
+  notify: restart firewall
+
+- name: Allow ssh traffic
+  community.general.ufw:
+    rule: allow
+    port: "22"
+    proto: tcp
+  notify: restart firewall
+
+- name: Allow http traffic
+  community.general.ufw:
+    rule: allow
+    port: "80"
+    proto: tcp
+  notify: restart firewall
+    
+- name: Allow https traffic
+  community.general.ufw:
+    rule: allow
+    port: "443"
+    proto: tcp
+  notify: restart firewall
+
+- name: Enable firewall
+  community.general.ufw:
+    state: enabled

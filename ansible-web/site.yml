@@ -3,3 +3,4 @@
   roles:
     - postgresql
     - webserver
+    - firewall
