@@ -12,31 +12,31 @@ The application stores visitor counter data in a PostgreSQL database and serves 
  
 ## Project Structure
 
-.
-├── ansible.cfg
-├── group_vars
-│   └── all.yml
-├── hosts.ini
-├── roles
-│   ├── firewall
-│   │   ├── handlers
-│   │   │   └── main.yml
-│   │   └── tasks
-│   │       └── main.yml
-│   ├── postgresql
-│   │   ├── handlers
-│   │   │   └── main.yml
-│   │   └── tasks
-│   │       └── main.yml
-│   └── webserver
-│       ├── files
-│       │   ├── ansible-web.conf
-│       │   ├── ansible-web.wsgi
-│       │   └── app.py
-│       ├── handlers
-│       │   └── main.yml
-│       └── tasks
-│           └── main.yml
-└── site.yml
+   .
+   ├── ansible.cfg
+   ├── group_vars
+   │   └── all.yml
+   ├── hosts.ini
+   ├── roles
+   │   ├── firewall
+   │   │   ├── handlers
+   │   │   │   └── main.yml
+   │   │   └── tasks
+   │   │       └── main.yml
+   │   ├── postgresql
+   │   │   ├── handlers
+   │   │   │   └── main.yml
+   │   │   └── tasks
+   │   │       └── main.yml
+   │   └── webserver
+   │       ├── files
+   │       │   ├── ansible-web.conf
+   │       │   ├── ansible-web.wsgi
+   │       │   └── app.py
+   │       ├── handlers
+   │       │   └── main.yml
+   │       └── tasks
+   │           └── main.yml
+   └── site.yml
 
 
