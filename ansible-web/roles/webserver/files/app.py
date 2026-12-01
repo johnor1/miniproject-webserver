@@ -23,4 +23,4 @@ def home():
 
                 visits = cur.fetchone()[0]
 
-    return f"<html><h1>Miniprojekti</h1><h2>{visits}</h2></html>\n"
+    return f"<html><h1>Miniprojekti</h1><p>Kävijöitä sivulla: {visits}</p></html>\n"
