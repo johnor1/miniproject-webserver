@@ -22,9 +22,9 @@ The screenshot below shows the successful execution of the Ansible playbook on a
 
 ## Outcome
 
-
-
 Visitor counter application running on the deployed server.
+
+![visitorcounterbrowser](screenshots/visitor.png)
 
 
 
@@ -33,7 +33,8 @@ Visitor counter application running on the deployed server.
 https://www.youtube.com/watch?v=jbf72l2__NI
 
 
-### Authors
+
+## Authors
 This project was developed as part of the Server Management course by:
 - Johanna Nordlund
 - Aleksi Partanen
