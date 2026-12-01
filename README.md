@@ -14,10 +14,26 @@ The application stores visitor counter data in a PostgreSQL database and serves 
 
 ![project_structure](screenshots/ansible_and_roles.png)
 
+## Automated Deployment
+
+The screenshot below shows the successful execution of the Ansible playbook on a clean Debian server. Ansible installs and configures Apache, mod_wsgi, Python Flask, PostgreSQL and firewall settings automatically.
+
+![playbook](screenshots/playbook_vm.png)
+
+## Outcome
+
+
+
+Visitor counter application running on the deployed server.
+
+
+
+
+## Project Demo
+https://www.youtube.com/watch?v=jbf72l2__NI
+
+
 ### Authors
 This project was developed as part of the Server Management course by:
 - Johanna Nordlund
 - Aleksi Partanen
-
-## Project Demo
-https://www.youtube.com/watch?v=jbf72l2__NI
