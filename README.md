@@ -14,8 +14,10 @@ The application stores visitor counter data in a PostgreSQL database and serves 
 
 ![project_structure](screenshots/ansible_and_roles.png)
 
-
 ### Authors
 This project was developed as part of the Server Management course by:
 - Johanna Nordlund
 - Aleksi Partanen
+
+## Project Demo
+https://www.youtube.com/watch?v=jbf72l2__NI
