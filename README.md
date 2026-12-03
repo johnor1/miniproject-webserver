@@ -14,7 +14,7 @@ The application stores visitor counter data in a PostgreSQL database and serves 
 
 Clone this project to your control node with <i>git clone https://github.com/johnor1/miniproject-webserver/</i>. Control node needs ansible installed. Control and managed nodes needs to have SSH connection.
 Managed nodes needs to have user with sudo rights.
-To run Ansible, go to <i>ansible-web</i> folder and run command <i>ansible-playbook -K site.yml</i>. After that your managed nodes have Apache, Flask, mod_wsgi, PostgreSQL and UFW firewall installed and running. http://localhost opens user counter on web browser. That can also be tested with <i>curl localhost</i> on terminal.
+To run Ansible, go to <i>ansible-web</i> folder and run command <i>ansible-playbook -K -k site.yml</i>. -K flag is needed if managed node sudo user needs to use password. -k is needed if ssh connection needs password. If those are passwordless, then those flags are not needed. After that your managed nodes have Apache, Flask, mod_wsgi, PostgreSQL and UFW firewall installed and running. http://localhost opens user counter on web browser. That can also be tested with <i>curl localhost</i> on terminal.
 
 ## Project Structure
 
