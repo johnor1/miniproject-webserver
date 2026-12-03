@@ -35,8 +35,6 @@ Visitor counter application running on the deployed server.
 ## Project Demo
 https://www.youtube.com/watch?v=jbf72l2__NI
 
-
-
 ## Authors
 This project was developed as part of the Server Management course by:
 - Johanna Nordlund
