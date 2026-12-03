@@ -32,9 +32,6 @@ Visitor counter application running on the deployed server.
 
 ![visitorcounterbrowser](screenshots/visitor.png)
 
-
-
-
 ## Project Demo
 https://www.youtube.com/watch?v=jbf72l2__NI
 
