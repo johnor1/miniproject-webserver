@@ -2,6 +2,7 @@
   apt:
     name:
       - postgresql
+      - acl
     state: present
 
 - name: Start and enable postgresql
